@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #f5f2ea;
+  --color-papel: #ffffff;
+  --color-tinta: #14352c;
+  --color-suave: #4f6159;
+  --color-linea: #d9d4c6;
+  --color-mandarina: #ff7a3d;
+  --color-lila: #c3b5ff;
+  --color-mantequilla: #ffd95a;
+  --color-agua: #9ed8e6;
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+  --font-display: var(--fuente-display), "Arial Narrow", sans-serif;
+  --font-mono: var(--fuente-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--color-mantequilla);
+}
+
+/* Entradas sin parpadeo: solo se ocultan si hay JS y no hay movimiento reducido */
+.js [data-revelar] {
+  opacity: 0;
+}
+
+/* Las máscaras de SplitText recortan tildes y Ñ en titulares con interlineado corto: se les da aire */
+.linea-mask,
+.palabra-mask {
+  padding-block: 0.16em 0.06em;
+  margin-block: -0.16em -0.06em;
+}
+
+/* Botón sticker con sombra desplazada */
+.sticker {
+  border: 2px solid var(--color-tinta);
+  box-shadow: 4px 4px 0 var(--color-tinta);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.sticker:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--color-tinta);
+}
+.sticker:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--color-tinta);
+}
+
+/* Línea punteada de la carta de precios */
+.puntos {
+  background-image: radial-gradient(circle, currentColor 1.2px, transparent 1.4px);
+  background-size: 8px 4px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  opacity: 0.35;
+}
+
+/* Menú móvil abierto: los flotantes se ocultan */
+[data-menu="abierto"] .flotantes {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes cambio {
+  from {
+    transform: translateY(35%);
+    opacity: 0;
+  }
+}
+.cambio {
+  animation: cambio 0.35s ease-out;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
